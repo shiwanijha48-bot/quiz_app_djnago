@@ -2,7 +2,7 @@
 
 A multi-category quiz application built with Django and Bootstrap 4. Users can register, log in, take timed quizzes, and view their attempt history. Admins can manage users, quizzes, and results through a custom dashboard.
 
-> **Status:** 🚧 In Progress — Day 2 of 9 complete
+> **Status:** 🚧 In Progress — Day 3 of 9 complete
 
 ---
 
@@ -21,10 +21,17 @@ A multi-category quiz application built with Django and Bootstrap 4. Users can r
 - Server-side validation: password match, duplicate username, duplicate email
 - Passwords hashed with `make_password()` before saving
 - Success/error feedback via Django's messages framework
-- **Known limitation:** on successful registration the view redirects to `'login'`, which doesn't exist until Day 3 — this currently raises a `NoReverseMatch` error even though the user is saved correctly. Temporarily point it at `redirect('home')` if testing before Day 3.
 
-### 🔜 Planned (Day 3–9)
-- Login / logout with session-based auth (Day 3)
+### ✅ Implemented (Day 3)
+- Login view with `authenticate()` / `login()` (`core/views.py` → `login_view`)
+- Logout view protected with `@login_required` (`core/views.py` → `logout_view`)
+- Login form template (`templates/core/login.html`)
+- Error message on invalid username/password
+- Navbar updated to show "Hello, {username}" + Logout when authenticated, or Login/Register links when not
+- `LOGIN_URL = '/login/'` set in `settings.py` for protecting future views
+- Registration's `redirect('login')` now resolves correctly — the `NoReverseMatch` issue from Day 2 is resolved
+
+### 🔜 Planned (Day 4–9)
 - Quiz categories & models (Category, Quiz, Question, Option) (Day 4)
 - Quiz attempt flow — one question at a time, with timer (Day 5)
 - Store user answers & attempt history (Day 6)
@@ -117,7 +124,7 @@ quiz_app/
 |-----|-----------|
 | 1 | Project setup, base layout, static files ✅ |
 | 2 | User registration system ✅ |
-| 3 | User login & logout |
+| 3 | User login & logout ✅ |
 | 4 | Quiz categories & models |
 | 5 | Quiz attempt logic (MCQ, timer) |
 | 6 | Store answers & attempt history |
